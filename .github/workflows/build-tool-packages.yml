@@ -176,9 +176,8 @@ jobs:
         Import-Module Pester
         $toolName = (Get-Culture).TextInfo.ToTitleCase("${{ inputs.tool-name }}")
         Invoke-Pester -Configuration @{
-            Run = @{ Path = "./$toolName.Tests.ps1" }
+            Run = @{ Path = "./$toolName.Tests.ps1"; Exit = $true }
             Should = @{ ErrorAction = 'Continue' }
-            Output = @{ EnableExit = $true }
         }
       working-directory: ./tests
 
